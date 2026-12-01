@@ -120,4 +120,30 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     
         return Optional.ofNullable(pedido);    
     }
+
+    @Override
+    public Optional<Pedido> readByNumberNamedNative(String numero) {
+        TypedQuery<Pedido> query = this.entityManager.createNamedQuery("Pedido.buscarPorNumeroNamedNative",Pedido.class );
+        query.setParameter("numero", numero);
+        
+        Pedido pedido = null;
+        if(!query.getResultList().isEmpty()){
+            pedido = query.getResultList().get(0);   
+        }
+    
+        return Optional.ofNullable(pedido); 
+    }
+
+    @Override
+    public Optional<Pedido> readByProductNamedNative(String producto) {
+        TypedQuery<Pedido> query = this.entityManager.createNamedQuery("Pedido.buscarPorProductoNamedNative",Pedido.class );
+        query.setParameter("producto", producto);
+        
+        Pedido pedido = null;
+        if(!query.getResultList().isEmpty()){
+            pedido = query.getResultList().get(0);   
+        }
+    
+        return Optional.ofNullable(pedido); 
+    }
 }

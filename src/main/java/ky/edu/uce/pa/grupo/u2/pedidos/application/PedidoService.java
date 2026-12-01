@@ -41,6 +41,15 @@ public class PedidoService {
         return this.pedidoRepoitory.readAllNative();
     }
 
+    public Optional<Pedido> buscarPorNumeroNamed(String numero) {
+        return this.pedidoRepoitory.readByNumberNamed(numero);
+    }
+
+    public Optional<Pedido> buscarPorProductoNamed(String numero) {
+        return this.pedidoRepoitory.readByProductNamed(numero);
+    }
+
+
     public void actualizar(Pedido pedido) {
         this.pedidoRepoitory.update(pedido);
     }

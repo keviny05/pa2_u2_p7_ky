@@ -36,14 +36,13 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         );
 
         query.setParameter("numeroVariable", numero);
-
-        List<Pedido> resultados = query.getResultList();
-
-        if (resultados.isEmpty()) {
-            return Optional.empty();
+        
+        Pedido pedido = null;
+        if(!query.getResultList().isEmpty()){
+            pedido = query.getResultList().get(0);   
         }
 
-        return Optional.of(resultados.get(0));
+        return Optional.ofNullable(pedido);
     }
 
     @Override
@@ -93,5 +92,32 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         );
 
         return query.getResultList();
+    }
+
+    @Override
+    public Optional<Pedido> readByNumberNamed(String numero) {
+        TypedQuery<Pedido> query = this.entityManager.createNamedQuery("Pedido.buscarPorNumero",Pedido.class );
+        query.setParameter("numero", numero);
+        
+        Pedido pedido = null;
+        if(!query.getResultList().isEmpty()){
+            pedido = query.getResultList().get(0);   
+        }
+    
+        return Optional.ofNullable(pedido);    
+    }
+
+
+    @Override
+    public Optional<Pedido> readByProductNamed(String producto) {
+        TypedQuery<Pedido> query = this.entityManager.createNamedQuery("Pedido.buscarPorProducto",Pedido.class );
+        query.setParameter("producto", producto);
+        
+        Pedido pedido = null;
+        if(!query.getResultList().isEmpty()){
+            pedido = query.getResultList().get(0);   
+        }
+    
+        return Optional.ofNullable(pedido);    
     }
 }

@@ -25,6 +25,12 @@ public interface ProductoRepository {
     //Read todos (Native Query)
     public List<Producto> readAllNative();
 
+    //Read por nombre (Named Query)
+    public Optional<Producto> readByNameNamed(String nombre);
+
+    //Read por precio (Named Query)
+    public Optional<Producto> readByPriceNamed(Double precio);
+
     //Update
     public void update(Producto producto);
 

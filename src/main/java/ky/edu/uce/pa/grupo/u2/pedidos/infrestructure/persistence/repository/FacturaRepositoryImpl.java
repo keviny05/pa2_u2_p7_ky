@@ -86,6 +86,36 @@ public class FacturaRepositoryImpl implements FacturaRepository {
     }
 
     @Override
+    public Optional<Factura> readByInvoiceNumberNamed(String numeroFactura) {
+        TypedQuery<Factura> query = this.entityManager.createNamedQuery("Factura.buscarPorNumeroFactura", Factura.class);
+        query.setParameter("numeroFactura", numeroFactura);
+
+        List<Factura> resultados = query.getResultList();
+
+        Factura factura = null;
+        if (!resultados.isEmpty()) {
+            factura = resultados.get(0);
+        }
+
+        return Optional.ofNullable(factura);
+    }
+
+    @Override
+    public Optional<Factura> readByOrderNamed(String pedidoId) {
+        TypedQuery<Factura> query = this.entityManager.createNamedQuery("Factura.buscarPorPedido", Factura.class);
+        query.setParameter("pedidoId", pedidoId);
+
+        List<Factura> resultados = query.getResultList();
+
+        Factura factura = null;
+        if (!resultados.isEmpty()) {
+            factura = resultados.get(0);
+        }
+
+        return Optional.ofNullable(factura);
+    }
+
+    @Override
     public void update(Factura factura) {
         this.entityManager.merge(factura);
     }

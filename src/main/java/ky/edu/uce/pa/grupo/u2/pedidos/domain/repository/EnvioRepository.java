@@ -25,6 +25,12 @@ public interface EnvioRepository {
     //Read todos (Native Query)
     public List<Envio> readAllNative();
 
+    //Read por numeroGuia (Named Query)
+    public Optional<Envio> readByGuideNumberNamed(String numeroGuia);
+
+    //Read por repartidorId (Named Query)
+    public Optional<Envio> readByDeliveryManNamed(String repartidorId);
+
     //Update
     public void update(Envio envio);
 

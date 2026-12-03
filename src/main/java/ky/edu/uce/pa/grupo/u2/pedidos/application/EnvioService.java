@@ -40,6 +40,14 @@ public class EnvioService {
         return this.envioRepository.readAllNative();
     }
 
+    public Optional<Envio> buscarPorNumeroGuiaNamed(String numeroGuia) {
+        return this.envioRepository.readByGuideNumberNamed(numeroGuia);
+    }
+
+    public Optional<Envio> buscarPorRepartidorNamed(String repartidorId) {
+        return this.envioRepository.readByDeliveryManNamed(repartidorId);
+    }
+
     public void actualizar(Envio envio) {
         this.envioRepository.update(envio);
     }

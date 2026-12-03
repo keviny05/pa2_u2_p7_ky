@@ -86,6 +86,36 @@ public class EnvioRepositoryImpl implements EnvioRepository {
     }
 
     @Override
+    public Optional<Envio> readByGuideNumberNamed(String numeroGuia) {
+        TypedQuery<Envio> query = this.entityManager.createNamedQuery("Envio.buscarPorNumeroGuia", Envio.class);
+        query.setParameter("numeroGuia", numeroGuia);
+
+        List<Envio> resultados = query.getResultList();
+
+        Envio envio = null;
+        if (!resultados.isEmpty()) {
+            envio = resultados.get(0);
+        }
+
+        return Optional.ofNullable(envio);
+    }
+
+    @Override
+    public Optional<Envio> readByDeliveryManNamed(String repartidorId) {
+        TypedQuery<Envio> query = this.entityManager.createNamedQuery("Envio.buscarPorRepartidor", Envio.class);
+        query.setParameter("repartidorId", repartidorId);
+
+        List<Envio> resultados = query.getResultList();
+
+        Envio envio = null;
+        if (!resultados.isEmpty()) {
+            envio = resultados.get(0);
+        }
+
+        return Optional.ofNullable(envio);
+    }
+
+    @Override
     public void update(Envio envio) {
         this.entityManager.merge(envio);
     }

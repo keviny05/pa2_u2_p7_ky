@@ -40,6 +40,14 @@ public class ClienteService {
         return this.clienteRepository.readAllNative();
     }
 
+    public Optional<Cliente> buscarPorEmailNamed(String email) {
+        return this.clienteRepository.readByEmailNamed(email);
+    }
+
+    public Optional<Cliente> buscarPorNombreNamed(String nombre) {
+        return this.clienteRepository.readByNameNamed(nombre);
+    }
+
     public void actualizar(Cliente cliente) {
         this.clienteRepository.update(cliente);
     }

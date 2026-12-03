@@ -25,6 +25,12 @@ public interface FacturaRepository {
     //Read todos (Native Query)
     public List<Factura> readAllNative();
 
+    //Read por numeroFactura (Named Query)
+    public Optional<Factura> readByInvoiceNumberNamed(String numeroFactura);
+
+    //Read por pedidoId (Named Query)
+    public Optional<Factura> readByOrderNamed(String pedidoId);
+
     //Update
     public void update(Factura factura);
 

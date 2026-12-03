@@ -86,6 +86,36 @@ public class ProductoRepositoryImpl implements ProductoRepository {
     }
 
     @Override
+    public Optional<Producto> readByNameNamed(String nombre) {
+        TypedQuery<Producto> query = this.entityManager.createNamedQuery("Producto.buscarPorNombre", Producto.class);
+        query.setParameter("nombre", nombre);
+
+        List<Producto> resultados = query.getResultList();
+
+        Producto producto = null;
+        if (!resultados.isEmpty()) {
+            producto = resultados.get(0);
+        }
+
+        return Optional.ofNullable(producto);
+    }
+
+    @Override
+    public Optional<Producto> readByPriceNamed(Double precio) {
+        TypedQuery<Producto> query = this.entityManager.createNamedQuery("Producto.buscarPorPrecio", Producto.class);
+        query.setParameter("precio", precio);
+
+        List<Producto> resultados = query.getResultList();
+
+        Producto producto = null;
+        if (!resultados.isEmpty()) {
+            producto = resultados.get(0);
+        }
+
+        return Optional.ofNullable(producto);
+    }
+
+    @Override
     public void update(Producto producto) {
         this.entityManager.merge(producto);
     }

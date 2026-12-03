@@ -40,6 +40,14 @@ public class FacturaService {
         return this.facturaRepository.readAllNative();
     }
 
+    public Optional<Factura> buscarPorNumeroFacturaNamed(String numeroFactura) {
+        return this.facturaRepository.readByInvoiceNumberNamed(numeroFactura);
+    }
+
+    public Optional<Factura> buscarPorPedidoNamed(String pedidoId) {
+        return this.facturaRepository.readByOrderNamed(pedidoId);
+    }
+
     public void actualizar(Factura factura) {
         this.facturaRepository.update(factura);
     }

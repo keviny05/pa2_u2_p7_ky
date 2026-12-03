@@ -6,6 +6,7 @@ import ky.edu.uce.pa.grupo.u2.pedidos.application.FacturaService;
 import ky.edu.uce.pa.grupo.u2.pedidos.application.PagoService;
 import ky.edu.uce.pa.grupo.u2.pedidos.application.PedidoService;
 import ky.edu.uce.pa.grupo.u2.pedidos.application.ProductoService;
+import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -39,41 +40,55 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
+        System.out.println("--- NAMED QUERY ---");
 
-        System.out.println("--- BUSCAR TODOS (NATIVE) ---");
-        System.out.println("Clientes:  " + clienteService.buscarTodosNativo().size());
-        System.out.println("Productos: " + productoService.buscarTodosNativo().size());
-        System.out.println("Pedidos:   " + pedidoService.buscarTodosNativo().size());
-        System.out.println("Facturas:  " + facturaService.buscarTodosNativo().size());
-        System.out.println("Pagos:     " + pagoService.buscarTodosNativo().size());
-        System.out.println("Envios:    " + envioService.buscarTodosNativo().size());
+        clienteService.buscarPorEmailNamed("juan@gmail.com").ifPresentOrElse(
+            c -> System.out.println("CLIENTE por email: " + c.getNombre() + " | " + c.getEmail()),
+            () -> System.out.println("CLIENTE por email no encontrado"));
 
+        clienteService.buscarPorNombreNamed("Juan Perez").ifPresentOrElse(
+            c -> System.out.println("CLIENTE por nombre: " + c.getNombre() + " | " + c.getEmail()),
+            () -> System.out.println("CLIENTE por nombre no encontrado"));
 
-        System.out.println("\n--- BUSCAR POR CAMPO (NATIVE) ---");
+        productoService.buscarPorNombreNamed("Laptop HP").ifPresentOrElse(
+            p -> System.out.println("PRODUCTO por nombre: " + p.getNombre() + " | $" + p.getPrecio() + " | stock " + p.getStock()),
+            () -> System.out.println("PRODUCTO por nombre no encontrado"));
 
-        clienteService.buscarPorEmailNativo("juan@gmail.com").ifPresentOrElse(
-            c -> System.out.println("CLIENTE: " + c.getNombre() + " | " + c.getEmail()),
-            () -> System.out.println("CLIENTE no encontrado"));
+        productoService.buscarPorPrecioNamed(850.00).ifPresentOrElse(
+            p -> System.out.println("PRODUCTO por precio: " + p.getNombre() + " | $" + p.getPrecio()),
+            () -> System.out.println("PRODUCTO por precio no encontrado"));
 
-        productoService.buscarPorNombreNativo("Laptop HP").ifPresentOrElse(
-            p -> System.out.println("PRODUCTO: " + p.getNombre() + " | $" + p.getPrecio() + " | stock " + p.getStock()),
-            () -> System.out.println("PRODUCTO no encontrado"));
+        pedidoService.buscarPorNumeroNamed("PED-001").ifPresentOrElse(
+            p -> System.out.println("PEDIDO por numero: " + p.getNumero() + " | " + p.getProducto() + " | $" + p.getPrecio()),
+            () -> System.out.println("PEDIDO por numero no encontrado"));
 
-        pedidoService.buscarPorNumeroNativo("PED-001").ifPresentOrElse(
-            p -> System.out.println("PEDIDO: " + p.getNumero() + " | " + p.getProducto() + " | $" + p.getPrecio()),
-            () -> System.out.println("PEDIDO no encontrado"));
+        pedidoService.buscarPorProductoNamed("Laptop HP").ifPresentOrElse(
+            p -> System.out.println("PEDIDO por producto: " + p.getNumero() + " | " + p.getProducto()),
+            () -> System.out.println("PEDIDO por producto no encontrado"));
 
-        facturaService.buscarPorNumeroFacturaNativo("FAC-001").ifPresentOrElse(
-            f -> System.out.println("FACTURA: " + f.getNumeroFactura() + " | total $" + f.getTotal()),
-            () -> System.out.println("FACTURA no encontrada"));
+        facturaService.buscarPorNumeroFacturaNamed("FAC-001").ifPresentOrElse(
+            f -> System.out.println("FACTURA por numero: " + f.getNumeroFactura() + " | total $" + f.getTotal()),
+            () -> System.out.println("FACTURA por numero no encontrada"));
 
-        pagoService.buscarPorPedidoNativo("PED-001").ifPresentOrElse(
-            p -> System.out.println("PAGO: " + p.getMetodo() + " | monto $" + p.getMonto()),
-            () -> System.out.println("PAGO no encontrado"));
+        facturaService.buscarPorPedidoNamed("PED-001").ifPresentOrElse(
+            f -> System.out.println("FACTURA por pedido: " + f.getNumeroFactura() + " | pedido " + f.getPedidoId()),
+            () -> System.out.println("FACTURA por pedido no encontrada"));
+        
+        pagoService.buscarPorPedidoNamed("PED-001").ifPresentOrElse(
+            p -> System.out.println("PAGO por pedido: " + p.getMetodo() + " | monto $" + p.getMonto()),
+            () -> System.out.println("PAGO por pedido no encontrado"));
 
-        envioService.buscarPorNumeroGuiaNativo("GUIA-001").ifPresentOrElse(
-            e -> System.out.println("ENVIO: " + e.getNumeroGuia() + " | repartidor " + e.getRepartidorId()),
-            () -> System.out.println("ENVIO no encontrado"));
+        pagoService.buscarPorMetodoNamed(Pago.Metodo.TARJETA).ifPresentOrElse(
+            p -> System.out.println("PAGO por metodo: " + p.getMetodo() + " | pedido " + p.getPedidoId()),
+            () -> System.out.println("PAGO por metodo no encontrado"));
+
+        envioService.buscarPorNumeroGuiaNamed("GUIA-001").ifPresentOrElse(
+            e -> System.out.println("ENVIO por guia: " + e.getNumeroGuia() + " | repartidor " + e.getRepartidorId()),
+            () -> System.out.println("ENVIO por guia no encontrado"));
+
+        envioService.buscarPorRepartidorNamed("REP-001").ifPresentOrElse(
+            e -> System.out.println("ENVIO por repartidor: " + e.getNumeroGuia() + " | repartidor " + e.getRepartidorId()),
+            () -> System.out.println("ENVIO por repartidor no encontrado"));
 
         return 0;
     }

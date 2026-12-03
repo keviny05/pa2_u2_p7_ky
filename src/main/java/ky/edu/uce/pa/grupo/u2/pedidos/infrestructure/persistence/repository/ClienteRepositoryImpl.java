@@ -86,6 +86,36 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     }
 
     @Override
+    public Optional<Cliente> readByEmailNamed(String email) {
+        TypedQuery<Cliente> query = this.entityManager.createNamedQuery("Cliente.buscarPorEmail", Cliente.class);
+        query.setParameter("email", email);
+
+        List<Cliente> resultados = query.getResultList();
+
+        Cliente cliente = null;
+        if (!resultados.isEmpty()) {
+            cliente = resultados.get(0);
+        }
+
+        return Optional.ofNullable(cliente);
+    }
+
+    @Override
+    public Optional<Cliente> readByNameNamed(String nombre) {
+        TypedQuery<Cliente> query = this.entityManager.createNamedQuery("Cliente.buscarPorNombre", Cliente.class);
+        query.setParameter("nombre", nombre);
+
+        List<Cliente> resultados = query.getResultList();
+
+        Cliente cliente = null;
+        if (!resultados.isEmpty()) {
+            cliente = resultados.get(0);
+        }
+
+        return Optional.ofNullable(cliente);
+    }
+
+    @Override
     public void update(Cliente cliente) {
         this.entityManager.merge(cliente);
     }

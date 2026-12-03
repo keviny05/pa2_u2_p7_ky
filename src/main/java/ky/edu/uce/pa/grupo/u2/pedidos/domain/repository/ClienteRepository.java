@@ -25,6 +25,12 @@ public interface ClienteRepository {
     //Read todos (Native Query)
     public List<Cliente> readAllNative();
 
+    //Read por email (Named Query)
+    public Optional<Cliente> readByEmailNamed(String email);
+
+    //Read por nombre (Named Query)
+    public Optional<Cliente> readByNameNamed(String nombre);
+
     //Update
     public void update(Cliente cliente);
 

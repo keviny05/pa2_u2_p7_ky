@@ -32,10 +32,10 @@ public class Main implements QuarkusApplication {
     private PedidoService pedidoService;
 
     @Inject
-    private PagoService pagoService;
+    private FacturaService facturaService;
 
     @Inject
-    private FacturaService facturaService;
+    private PagoService pagoService;
 
     @Inject
     private EnvioService envioService;
@@ -46,60 +46,41 @@ public class Main implements QuarkusApplication {
 
     @Override
     public int run(String... args) throws Exception {
-        System.out.println("Hello from Quarkus!");
 
-        // Cliente
-        Cliente cliente = new Cliente();
-        cliente.setNombre("Cliente de prueba");
-        cliente.setEmail("cliente@prueba.com");
-        cliente.setTelefono("0999999999");
-        cliente.setDireccion("Quito, Ecuador");
-        this.clienteService.guardar(cliente);
+        System.out.println("\n--- BUSCAR TODOS (JPQL) ---");
+        System.out.println("Clientes:  " + clienteService.buscarTodos().size());
+        System.out.println("Productos: " + productoService.buscarTodos().size());
+        System.out.println("Pedidos:   " + pedidoService.buscarTodos().size());
+        System.out.println("Facturas:  " + facturaService.buscarTodos().size());
+        System.out.println("Pagos:     " + pagoService.buscarTodos().size());
+        System.out.println("Envios:    " + envioService.buscarTodos().size());
 
-        // Producto
-        Producto producto = new Producto();
-        producto.setNombre("Producto de prueba");
-        producto.setPrecio(100.0);
-        producto.setStock(10);
-        this.productoService.guardar(producto);
+        System.out.println("\n--- BUSCAR POR CAMPO (JPQL) ---");
 
-        // Pedido
-        Pedido pedido = new Pedido();
-        pedido.setProducto(producto.getNombre());
-        pedido.setPrecio(producto.getPrecio());
-        this.pedidoService.guardar(pedido);
-        String pedidoId = String.valueOf(pedido.getId());
+        clienteService.buscarPorEmail("juan@gmail.com").ifPresentOrElse(
+            c -> System.out.println("CLIENTE: " + c.getNombre() + " | " + c.getEmail()),
+            () -> System.out.println("CLIENTE no encontrado"));
 
-        // Pago
-        Pago pago = new Pago();
-        pago.setPedidoId(pedidoId);
-        pago.setMetodo(Pago.Metodo.TARJETA);
-        pago.setMonto(pedido.getPrecio());
-        this.pagoService.guardar(pago);
+        productoService.buscarPorNombre("Laptop HP").ifPresentOrElse(
+            p -> System.out.println("PRODUCTO: " + p.getNombre() + " | $" + p.getPrecio() + " | stock " + p.getStock()),
+            () -> System.out.println("PRODUCTO no encontrado"));
 
-        // Factura
-        Factura factura = new Factura();
-        factura.setPedidoId(pedidoId);
-        factura.setNumeroFactura("FAC-0001");
-        factura.setFechaEmision(LocalDateTime.now());
-        factura.setTotal(pedido.getPrecio());
-        this.facturaService.guardar(factura);
+        pedidoService.buscarPorNumero("PED-001").ifPresentOrElse(
+            p -> System.out.println("PEDIDO: " + p.getNumero() + " | " + p.getProducto() + " | $" + p.getPrecio()),
+            () -> System.out.println("PEDIDO no encontrado"));
 
-        // Envio
-        Envio envio = new Envio();
-        envio.setPedidoId(pedidoId);
-        envio.setRepartidorId("REP-001");
-        envio.setNumeroGuia("GUIA-0001");
-        this.envioService.guardar(envio);
+        facturaService.buscarPorNumeroFactura("FAC-001").ifPresentOrElse(
+            f -> System.out.println("FACTURA: " + f.getNumeroFactura() + " | total $" + f.getTotal()),
+            () -> System.out.println("FACTURA no encontrada"));
 
-        System.out.println("Registros creados: cliente=" + cliente.getId()
-                + ", producto=" + producto.getId()
-                + ", pedido=" + pedido.getId()
-                + ", pago=" + pago.getId()
-                + ", factura=" + factura.getId()
-                + ", envio=" + envio.getId());
+        pagoService.buscarPorPedido("PED-001").ifPresentOrElse(
+            p -> System.out.println("PAGO: " + p.getMetodo() + " | monto $" + p.getMonto()),
+            () -> System.out.println("PAGO no encontrado"));
+
+        envioService.buscarPorNumeroGuia("GUIA-001").ifPresentOrElse(
+            e -> System.out.println("ENVIO: " + e.getNumeroGuia() + " | repartidor " + e.getRepartidorId()),
+            () -> System.out.println("ENVIO no encontrado"));
 
         return 0;
     }
-
 }

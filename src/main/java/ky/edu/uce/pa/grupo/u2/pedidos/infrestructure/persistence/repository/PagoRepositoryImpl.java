@@ -1,10 +1,14 @@
 package ky.edu.uce.pa.grupo.u2.pedidos.infrestructure.persistence.repository;
 
-import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
-import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.PagoRepository;
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
+import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.PagoRepository;
 
 @ApplicationScoped
 public class PagoRepositoryImpl implements PagoRepository {
@@ -18,8 +22,38 @@ public class PagoRepositoryImpl implements PagoRepository {
     }
 
     @Override
-    public Pago read(Integer id) {
-        return this.entityManager.find(Pago.class, id);
+    public Optional<Pago> read(Long id) {
+        Pago pago = this.entityManager.find(Pago.class, id);
+        return Optional.ofNullable(pago);
+    }
+
+    @Override
+    public List<Pago> readAll() {
+        TypedQuery<Pago> query = this.entityManager.createQuery(
+            "SELECT x FROM Pago x",
+            Pago.class
+        );
+
+        return query.getResultList();
+    }
+
+    @Override
+    public Optional<Pago> readByOrder(String pedidoId) {
+        TypedQuery<Pago> query = this.entityManager.createQuery(
+            "SELECT x FROM Pago x WHERE x.pedidoId = :pedidoIdVariable",
+            Pago.class
+        );
+
+        query.setParameter("pedidoIdVariable", pedidoId);
+
+        List<Pago> resultados = query.getResultList();
+
+        Pago pago = null;
+        if (!resultados.isEmpty()) {
+            pago = resultados.get(0);
+        }
+
+        return Optional.ofNullable(pago);
     }
 
     @Override
@@ -28,9 +62,9 @@ public class PagoRepositoryImpl implements PagoRepository {
     }
 
     @Override
-    public void delete(Integer id) {
-        Pago pago = this.read(id);
-        this.entityManager.remove(pago);
+    public void delete(Long id) {
+        Optional<Pago> pago = this.read(id);
+        pago.ifPresent(this.entityManager::remove);
     }
 
 }

@@ -1,5 +1,8 @@
 package ky.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Producto;
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.ProductoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -13,19 +16,27 @@ public class ProductoService {
     @Inject
     private ProductoRepository productoRepository;
 
-    public void guardar(Producto producto){
+    public void guardar(Producto producto) {
         this.productoRepository.create(producto);
     }
 
-    public Producto buscarPorId(Integer id){
+    public Optional<Producto> buscarPorId(Long id) {
         return this.productoRepository.read(id);
     }
 
-    public void actualizar(Producto producto){
+    public List<Producto> buscarTodos() {
+        return this.productoRepository.readAll();
+    }
+
+    public Optional<Producto> buscarPorNombre(String nombre) {
+        return this.productoRepository.readByName(nombre);
+    }
+
+    public void actualizar(Producto producto) {
         this.productoRepository.update(producto);
     }
 
-    public void eliminar(Integer id){
+    public void eliminar(Long id) {
         this.productoRepository.delete(id);
     }
 

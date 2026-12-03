@@ -1,5 +1,8 @@
 package ky.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Envio;
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.EnvioRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -13,19 +16,27 @@ public class EnvioService {
     @Inject
     private EnvioRepository envioRepository;
 
-    public void guardar(Envio envio){
+    public void guardar(Envio envio) {
         this.envioRepository.create(envio);
     }
 
-    public Envio buscarPorId(Integer id){
+    public Optional<Envio> buscarPorId(Long id) {
         return this.envioRepository.read(id);
     }
 
-    public void actualizar(Envio envio){
+    public List<Envio> buscarTodos() {
+        return this.envioRepository.readAll();
+    }
+
+    public Optional<Envio> buscarPorNumeroGuia(String numeroGuia) {
+        return this.envioRepository.readByGuideNumber(numeroGuia);
+    }
+
+    public void actualizar(Envio envio) {
         this.envioRepository.update(envio);
     }
 
-    public void eliminar(Integer id){
+    public void eliminar(Long id) {
         this.envioRepository.delete(id);
     }
 

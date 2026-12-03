@@ -1,10 +1,14 @@
 package ky.edu.uce.pa.grupo.u2.pedidos.infrestructure.persistence.repository;
 
-import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Factura;
-import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.FacturaRepository;
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Factura;
+import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.FacturaRepository;
 
 @ApplicationScoped
 public class FacturaRepositoryImpl implements FacturaRepository {
@@ -18,8 +22,38 @@ public class FacturaRepositoryImpl implements FacturaRepository {
     }
 
     @Override
-    public Factura read(Integer id) {
-        return this.entityManager.find(Factura.class, id);
+    public Optional<Factura> read(Long id) {
+        Factura factura = this.entityManager.find(Factura.class, id);
+        return Optional.ofNullable(factura);
+    }
+
+    @Override
+    public List<Factura> readAll() {
+        TypedQuery<Factura> query = this.entityManager.createQuery(
+            "SELECT x FROM Factura x",
+            Factura.class
+        );
+
+        return query.getResultList();
+    }
+
+    @Override
+    public Optional<Factura> readByInvoiceNumber(String numeroFactura) {
+        TypedQuery<Factura> query = this.entityManager.createQuery(
+            "SELECT x FROM Factura x WHERE x.numeroFactura = :numeroFacturaVariable",
+            Factura.class
+        );
+
+        query.setParameter("numeroFacturaVariable", numeroFactura);
+
+        List<Factura> resultados = query.getResultList();
+
+        Factura factura = null;
+        if (!resultados.isEmpty()) {
+            factura = resultados.get(0);
+        }
+
+        return Optional.ofNullable(factura);
     }
 
     @Override
@@ -28,9 +62,9 @@ public class FacturaRepositoryImpl implements FacturaRepository {
     }
 
     @Override
-    public void delete(Integer id) {
-        Factura factura = this.read(id);
-        this.entityManager.remove(factura);
+    public void delete(Long id) {
+        Optional<Factura> factura = this.read(id);
+        factura.ifPresent(this.entityManager::remove);
     }
 
 }

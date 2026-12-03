@@ -1,5 +1,8 @@
 package ky.edu.uce.pa.grupo.u2.pedidos.domain.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Envio;
 
 public interface EnvioRepository {
@@ -8,12 +11,18 @@ public interface EnvioRepository {
     public void create(Envio envio);
 
     //Read por Id
-    public Envio read(Integer id);
+    public Optional<Envio> read(Long id);
+
+    //Read todos
+    public List<Envio> readAll();
+
+    //Read por numeroGuia (JPQL)
+    public Optional<Envio> readByGuideNumber(String numeroGuia);
 
     //Update
     public void update(Envio envio);
 
     //Delete
-    public void delete(Integer id);
+    public void delete(Long id);
 
 }

@@ -19,6 +19,12 @@ public interface PagoRepository {
     //Read por pedidoId (JPQL)
     public Optional<Pago> readByOrder(String pedidoId);
 
+    //Read por campo (Native Query)
+    public Optional<Pago> readByOrderNative(String pedidoId);
+
+    //Read todos (Native Query)
+    public List<Pago> readAllNative();
+
     //Update
     public void update(Pago pago);
 

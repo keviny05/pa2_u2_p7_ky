@@ -6,6 +6,7 @@ import java.util.Optional;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
@@ -54,6 +55,34 @@ public class ClienteRepositoryImpl implements ClienteRepository {
         }
 
         return Optional.ofNullable(cliente);
+    }
+
+    @Override
+    public Optional<Cliente> readByEmailNative(String email) {
+        Query query = this.entityManager.createNativeQuery(
+            "SELECT * FROM clientes x WHERE x.clie_email = :email",
+            Cliente.class
+        );
+
+        query.setParameter("email", email);
+
+        List<Cliente> resultados = query.getResultList();
+
+        if (resultados.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public List<Cliente> readAllNative() {
+        Query query = this.entityManager.createNativeQuery(
+            "SELECT * FROM clientes x",
+            Cliente.class
+        );
+
+        return query.getResultList();
     }
 
     @Override

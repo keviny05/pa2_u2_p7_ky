@@ -6,6 +6,7 @@ import java.util.Optional;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Envio;
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.EnvioRepository;
@@ -54,6 +55,34 @@ public class EnvioRepositoryImpl implements EnvioRepository {
         }
 
         return Optional.ofNullable(envio);
+    }
+
+    @Override
+    public Optional<Envio> readByGuideNumberNative(String numeroGuia) {
+        Query query = this.entityManager.createNativeQuery(
+            "SELECT * FROM envios x WHERE x.envv_numero_guia = :numeroGuia",
+            Envio.class
+        );
+
+        query.setParameter("numeroGuia", numeroGuia);
+
+        List<Envio> resultados = query.getResultList();
+
+        if (resultados.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public List<Envio> readAllNative() {
+        Query query = this.entityManager.createNativeQuery(
+            "SELECT * FROM envios x",
+            Envio.class
+        );
+
+        return query.getResultList();
     }
 
     @Override

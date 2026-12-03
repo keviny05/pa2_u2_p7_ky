@@ -19,6 +19,12 @@ public interface ProductoRepository {
     //Read por nombre (JPQL)
     public Optional<Producto> readByName(String nombre);
 
+    //Read por campo (Native Query)
+    public Optional<Producto> readByNameNative(String nombre);
+
+    //Read todos (Native Query)
+    public List<Producto> readAllNative();
+
     //Update
     public void update(Producto producto);
 

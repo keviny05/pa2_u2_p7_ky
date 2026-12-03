@@ -32,6 +32,14 @@ public class EnvioService {
         return this.envioRepository.readByGuideNumber(numeroGuia);
     }
 
+    public Optional<Envio> buscarPorNumeroGuiaNativo(String numeroGuia) {
+        return this.envioRepository.readByGuideNumberNative(numeroGuia);
+    }
+
+    public List<Envio> buscarTodosNativo() {
+        return this.envioRepository.readAllNative();
+    }
+
     public void actualizar(Envio envio) {
         this.envioRepository.update(envio);
     }

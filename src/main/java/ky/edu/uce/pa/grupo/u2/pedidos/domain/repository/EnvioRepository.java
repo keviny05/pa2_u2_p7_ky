@@ -19,6 +19,12 @@ public interface EnvioRepository {
     //Read por numeroGuia (JPQL)
     public Optional<Envio> readByGuideNumber(String numeroGuia);
 
+    //Read por campo (Native Query)
+    public Optional<Envio> readByGuideNumberNative(String numeroGuia);
+
+    //Read todos (Native Query)
+    public List<Envio> readAllNative();
+
     //Update
     public void update(Envio envio);
 

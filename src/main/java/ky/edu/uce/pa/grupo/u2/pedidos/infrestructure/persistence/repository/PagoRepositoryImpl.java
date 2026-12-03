@@ -6,6 +6,7 @@ import java.util.Optional;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.PagoRepository;
@@ -54,6 +55,34 @@ public class PagoRepositoryImpl implements PagoRepository {
         }
 
         return Optional.ofNullable(pago);
+    }
+
+    @Override
+    public Optional<Pago> readByOrderNative(String pedidoId) {
+        Query query = this.entityManager.createNativeQuery(
+            "SELECT * FROM pagos x WHERE x.pagg_pedido_id = :pedidoId",
+            Pago.class
+        );
+
+        query.setParameter("pedidoId", pedidoId);
+
+        List<Pago> resultados = query.getResultList();
+
+        if (resultados.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public List<Pago> readAllNative() {
+        Query query = this.entityManager.createNativeQuery(
+            "SELECT * FROM pagos x",
+            Pago.class
+        );
+
+        return query.getResultList();
     }
 
     @Override

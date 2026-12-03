@@ -32,6 +32,14 @@ public class PagoService {
         return this.pagoRepository.readByOrder(pedidoId);
     }
 
+    public Optional<Pago> buscarPorPedidoNativo(String pedidoId) {
+        return this.pagoRepository.readByOrderNative(pedidoId);
+    }
+
+    public List<Pago> buscarTodosNativo() {
+        return this.pagoRepository.readAllNative();
+    }
+
     public void actualizar(Pago pago) {
         this.pagoRepository.update(pago);
     }

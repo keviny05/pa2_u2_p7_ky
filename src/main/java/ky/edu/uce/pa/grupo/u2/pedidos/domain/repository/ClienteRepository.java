@@ -19,6 +19,12 @@ public interface ClienteRepository {
     //Read por email (JPQL)
     public Optional<Cliente> readByEmail(String email);
 
+    //Read por campo (Native Query)
+    public Optional<Cliente> readByEmailNative(String email);
+
+    //Read todos (Native Query)
+    public List<Cliente> readAllNative();
+
     //Update
     public void update(Cliente cliente);
 

@@ -19,6 +19,12 @@ public interface FacturaRepository {
     //Read por numeroFactura (JPQL)
     public Optional<Factura> readByInvoiceNumber(String numeroFactura);
 
+    //Read por campo (Native Query)
+    public Optional<Factura> readByInvoiceNumberNative(String numeroFactura);
+
+    //Read todos (Native Query)
+    public List<Factura> readAllNative();
+
     //Update
     public void update(Factura factura);
 

@@ -24,27 +24,17 @@ public class Main implements QuarkusApplication {
 
     @Override
     public int run(String... args) throws Exception {
-        
-        Optional<Pedido> pedidoByNumberNamedNative =
-            this.pedidoService.buscarPorNumeroNamedNative("PED-001");
-
-        if (pedidoByNumberNamedNative.isPresent()) {
-            System.out.println("Pedido encontrado por numero: " + pedidoByNumberNamedNative.get());
-        } else {
-            System.out.println("Pedido no encontrado por numero");
-        }
-
-        Optional<Pedido> pedidoByProductoNamedNative =
-            this.pedidoService.buscarPorProductoNamedNative("Laptop HP");
-
-        if (pedidoByProductoNamedNative.isPresent()) {
-            System.out.println("Pedido encontrado por producto: " + pedidoByProductoNamedNative.get());
-        } else {
-            System.out.println("Pedido no encontrado por producto");
-        }
-        
-        
-
+ List<Pedido> lista1 = this.pedidoService.buscarTodosCriteria("PED-001", null, null);
+        lista1.forEach(System.out::println);
+ 
+        List<Pedido> lista2 = this.pedidoService.buscarTodosCriteria(null, "laptop", null);
+        lista2.forEach(System.out::println);
+ 
+        List<Pedido> lista3 = this.pedidoService.buscarTodosCriteria(null, null, 100.0);
+        lista3.forEach(System.out::println);
+ 
+        List<Pedido> lista4 = this.pedidoService.buscarTodosCriteria("PED-001", "laptop", 100.0);
+        lista4.forEach(System.out::println);
         return 0;
     }
 }

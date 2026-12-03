@@ -28,6 +28,11 @@ public interface PedidoRepository {
     
     public Optional<Pedido> readByProductNamedNative(String producto);
 
+    public Optional<Pedido> ReadByNumberCriteria(String numero);
+
+    
+    public List<Pedido> ReadAllFilter(String numero, String producto, Double precioMinimo);
+
     public void update(Pedido pedido);
 
     public void delete(String id);

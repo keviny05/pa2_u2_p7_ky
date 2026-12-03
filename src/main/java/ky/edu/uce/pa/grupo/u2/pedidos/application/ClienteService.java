@@ -1,5 +1,8 @@
 package ky.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -13,19 +16,23 @@ public class ClienteService {
     @Inject
     private ClienteRepository clienteRepository;
 
-    public void guardar(Cliente cliente){
+    public void guardar(Cliente cliente) {
         this.clienteRepository.create(cliente);
     }
 
-    public Cliente buscarPorId(Integer id){
+    public Optional<Cliente> buscarPorId(Long id) {
         return this.clienteRepository.read(id);
     }
 
-    public void actualizar(Cliente cliente){
+    public List<Cliente> buscarTodos() {
+        return this.clienteRepository.readAll();
+    }
+
+    public void actualizar(Cliente cliente) {
         this.clienteRepository.update(cliente);
     }
 
-    public void eliminar(Integer id){
+    public void eliminar(Long id) {
         this.clienteRepository.delete(id);
     }
 

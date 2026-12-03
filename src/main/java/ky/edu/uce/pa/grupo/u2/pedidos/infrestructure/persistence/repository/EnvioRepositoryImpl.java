@@ -1,10 +1,14 @@
 package ky.edu.uce.pa.grupo.u2.pedidos.infrestructure.persistence.repository;
 
-import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Envio;
-import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.EnvioRepository;
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Envio;
+import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.EnvioRepository;
 
 @ApplicationScoped
 public class EnvioRepositoryImpl implements EnvioRepository {
@@ -18,8 +22,19 @@ public class EnvioRepositoryImpl implements EnvioRepository {
     }
 
     @Override
-    public Envio read(Integer id) {
-        return this.entityManager.find(Envio.class, id);
+    public Optional<Envio> read(Long id) {
+        Envio envio = this.entityManager.find(Envio.class, id);
+        return Optional.ofNullable(envio);
+    }
+
+    @Override
+    public List<Envio> readAll() {
+        TypedQuery<Envio> query = this.entityManager.createQuery(
+            "SELECT x FROM Envio x",
+            Envio.class
+        );
+
+        return query.getResultList();
     }
 
     @Override
@@ -28,9 +43,9 @@ public class EnvioRepositoryImpl implements EnvioRepository {
     }
 
     @Override
-    public void delete(Integer id) {
-        Envio envio = this.read(id);
-        this.entityManager.remove(envio);
+    public void delete(Long id) {
+        Optional<Envio> envio = this.read(id);
+        envio.ifPresent(this.entityManager::remove);
     }
 
 }

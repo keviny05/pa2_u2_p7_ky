@@ -1,5 +1,8 @@
 package ky.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.PagoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -13,19 +16,23 @@ public class PagoService {
     @Inject
     private PagoRepository pagoRepository;
 
-    public void guardar(Pago pago){
+    public void guardar(Pago pago) {
         this.pagoRepository.create(pago);
     }
 
-    public Pago buscarPorId(Integer id){
+    public Optional<Pago> buscarPorId(Long id) {
         return this.pagoRepository.read(id);
     }
 
-    public void actualizar(Pago pago){
+    public List<Pago> buscarTodos() {
+        return this.pagoRepository.readAll();
+    }
+
+    public void actualizar(Pago pago) {
         this.pagoRepository.update(pago);
     }
 
-    public void eliminar(Integer id){
+    public void eliminar(Long id) {
         this.pagoRepository.delete(id);
     }
 

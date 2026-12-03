@@ -1,10 +1,14 @@
 package ky.edu.uce.pa.grupo.u2.pedidos.infrestructure.persistence.repository;
 
-import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
-import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
+import java.util.List;
+import java.util.Optional;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
+import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
 
 @ApplicationScoped
 public class ClienteRepositoryImpl implements ClienteRepository {
@@ -18,8 +22,19 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     }
 
     @Override
-    public Cliente read(Integer id) {
-        return this.entityManager.find(Cliente.class, id);
+    public Optional<Cliente> read(Long id) {
+        Cliente cliente = this.entityManager.find(Cliente.class, id);
+        return Optional.ofNullable(cliente);
+    }
+
+    @Override
+    public List<Cliente> readAll() {
+        TypedQuery<Cliente> query = this.entityManager.createQuery(
+            "SELECT x FROM Cliente x",
+            Cliente.class
+        );
+
+        return query.getResultList();
     }
 
     @Override
@@ -28,9 +43,9 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     }
 
     @Override
-    public void delete(Integer id) {
-        Cliente cliente = this.read(id);
-        this.entityManager.remove(cliente);
+    public void delete(Long id) {
+        Optional<Cliente> cliente = this.read(id);
+        cliente.ifPresent(this.entityManager::remove);
     }
 
 }

@@ -1,5 +1,8 @@
 package ky.edu.uce.pa.grupo.u2.pedidos.domain.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Factura;
 
 public interface FacturaRepository {
@@ -8,12 +11,15 @@ public interface FacturaRepository {
     public void create(Factura factura);
 
     //Read por Id
-    public Factura read(Integer id);
+    public Optional<Factura> read(Long id);
+
+    //Read todos
+    public List<Factura> readAll();
 
     //Update
     public void update(Factura factura);
 
     //Delete
-    public void delete(Integer id);
+    public void delete(Long id);
 
 }

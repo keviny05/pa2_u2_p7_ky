@@ -213,11 +213,6 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         myQuery.select(entidad).where(condiciones);
 
         TypedQuery<Pedido> query = this.entityManager.createQuery(myQuery);
-        
-        Pedido pedido = null;
-        if(!query.getResultList().isEmpty()){
-            pedido = query.getResultList().get(0);   
-        }
     
         return query.getResultList();
     }

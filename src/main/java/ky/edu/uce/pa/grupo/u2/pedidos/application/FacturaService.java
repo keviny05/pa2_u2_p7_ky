@@ -1,5 +1,8 @@
 package ky.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.model.Factura;
 import ky.edu.uce.pa.grupo.u2.pedidos.domain.repository.FacturaRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -13,19 +16,23 @@ public class FacturaService {
     @Inject
     private FacturaRepository facturaRepository;
 
-    public void guardar(Factura factura){
+    public void guardar(Factura factura) {
         this.facturaRepository.create(factura);
     }
 
-    public Factura buscarPorId(Integer id){
+    public Optional<Factura> buscarPorId(Long id) {
         return this.facturaRepository.read(id);
     }
 
-    public void actualizar(Factura factura){
+    public List<Factura> buscarTodos() {
+        return this.facturaRepository.readAll();
+    }
+
+    public void actualizar(Factura factura) {
         this.facturaRepository.update(factura);
     }
 
-    public void eliminar(Integer id){
+    public void eliminar(Long id) {
         this.facturaRepository.delete(id);
     }
 

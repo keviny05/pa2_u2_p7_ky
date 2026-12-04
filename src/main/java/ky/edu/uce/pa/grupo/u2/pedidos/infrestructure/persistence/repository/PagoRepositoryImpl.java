@@ -116,6 +116,36 @@ public class PagoRepositoryImpl implements PagoRepository {
     }
 
     @Override
+    public Optional<Pago> readByOrderNamedNative(String pedidoId) {
+        TypedQuery<Pago> query = this.entityManager.createNamedQuery("Pago.buscarPorPedidoNamedNative", Pago.class);
+        query.setParameter("pedidoId", pedidoId);
+
+        List<Pago> resultados = query.getResultList();
+
+        Pago pago = null;
+        if (!resultados.isEmpty()) {
+            pago = resultados.get(0);
+        }
+
+        return Optional.ofNullable(pago);
+    }
+
+    @Override
+    public Optional<Pago> readByMethodNamedNative(Pago.Metodo metodo) {
+        TypedQuery<Pago> query = this.entityManager.createNamedQuery("Pago.buscarPorMetodoNamedNative", Pago.class);
+        query.setParameter("metodo", metodo.name());
+
+        List<Pago> resultados = query.getResultList();
+
+        Pago pago = null;
+        if (!resultados.isEmpty()) {
+            pago = resultados.get(0);
+        }
+
+        return Optional.ofNullable(pago);
+    }
+
+    @Override
     public void update(Pago pago) {
         this.entityManager.merge(pago);
     }

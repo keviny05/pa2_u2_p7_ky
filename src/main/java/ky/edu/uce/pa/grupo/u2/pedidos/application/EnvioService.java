@@ -48,6 +48,14 @@ public class EnvioService {
         return this.envioRepository.readByDeliveryManNamed(repartidorId);
     }
 
+    public Optional<Envio> buscarPorNumeroGuiaNamedNative(String numeroGuia) {
+        return this.envioRepository.readByGuideNumberNamedNative(numeroGuia);
+    }
+
+    public Optional<Envio> buscarPorRepartidorNamedNative(String repartidorId) {
+        return this.envioRepository.readByDeliveryManNamedNative(repartidorId);
+    }
+
     public void actualizar(Envio envio) {
         this.envioRepository.update(envio);
     }

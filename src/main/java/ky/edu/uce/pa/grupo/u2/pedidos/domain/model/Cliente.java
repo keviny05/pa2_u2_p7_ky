@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
@@ -13,6 +15,11 @@ import jakarta.persistence.Table;
 @NamedQueries({
     @NamedQuery(name = "Cliente.buscarPorEmail", query = "SELECT x FROM Cliente x WHERE x.email = :email"),
     @NamedQuery(name = "Cliente.buscarPorNombre", query = "SELECT x FROM Cliente x WHERE x.nombre = :nombre")
+})
+
+@NamedNativeQueries({
+    @NamedNativeQuery(name = "Cliente.buscarPorEmailNamedNative", query = "SELECT * FROM clientes x WHERE x.clie_email = :email", resultClass = Cliente.class),
+    @NamedNativeQuery(name = "Cliente.buscarPorNombreNamedNative", query = "SELECT * FROM clientes x WHERE x.clie_nombre = :nombre", resultClass = Cliente.class)
 })
 
 @Entity // clase administrada por jakarta persistence

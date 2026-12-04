@@ -31,6 +31,12 @@ public interface PagoRepository {
     //Read por metodo (Named Query)
     public Optional<Pago> readByMethodNamed(Pago.Metodo metodo);
 
+    //Read por campo (Named Native Query)
+    public Optional<Pago> readByOrderNamedNative(String pedidoId);
+
+    //Read por campo (Named Native Query)
+    public Optional<Pago> readByMethodNamedNative(Pago.Metodo metodo);
+
     //Update
     public void update(Pago pago);
 

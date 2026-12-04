@@ -48,6 +48,14 @@ public class ProductoService {
         return this.productoRepository.readByPriceNamed(precio);
     }
 
+    public Optional<Producto> buscarPorNombreNamedNative(String nombre) {
+        return this.productoRepository.readByNameNamedNative(nombre);
+    }
+
+    public Optional<Producto> buscarPorPrecioNamedNative(Double precio) {
+        return this.productoRepository.readByPriceNamedNative(precio);
+    }
+
     public void actualizar(Producto producto) {
         this.productoRepository.update(producto);
     }

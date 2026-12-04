@@ -40,53 +40,53 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        System.out.println("--- NAMED QUERY ---");
+        System.out.println("--- NAMED NATIVE QUERY ---");
 
-        clienteService.buscarPorEmailNamed("juan@gmail.com").ifPresentOrElse(
+        clienteService.buscarPorEmailNamedNative("juan@gmail.com").ifPresentOrElse(
             c -> System.out.println("CLIENTE por email: " + c.getNombre() + " | " + c.getEmail()),
             () -> System.out.println("CLIENTE por email no encontrado"));
 
-        clienteService.buscarPorNombreNamed("Juan Perez").ifPresentOrElse(
+        clienteService.buscarPorNombreNamedNative("Juan Perez").ifPresentOrElse(
             c -> System.out.println("CLIENTE por nombre: " + c.getNombre() + " | " + c.getEmail()),
             () -> System.out.println("CLIENTE por nombre no encontrado"));
 
-        productoService.buscarPorNombreNamed("Laptop HP").ifPresentOrElse(
+        productoService.buscarPorNombreNamedNative("Laptop HP").ifPresentOrElse(
             p -> System.out.println("PRODUCTO por nombre: " + p.getNombre() + " | $" + p.getPrecio() + " | stock " + p.getStock()),
             () -> System.out.println("PRODUCTO por nombre no encontrado"));
 
-        productoService.buscarPorPrecioNamed(850.00).ifPresentOrElse(
+        productoService.buscarPorPrecioNamedNative(850.00).ifPresentOrElse(
             p -> System.out.println("PRODUCTO por precio: " + p.getNombre() + " | $" + p.getPrecio()),
             () -> System.out.println("PRODUCTO por precio no encontrado"));
 
-        pedidoService.buscarPorNumeroNamed("PED-001").ifPresentOrElse(
+        pedidoService.buscarPorNumeroNamedNative("PED-001").ifPresentOrElse(
             p -> System.out.println("PEDIDO por numero: " + p.getNumero() + " | " + p.getProducto() + " | $" + p.getPrecio()),
             () -> System.out.println("PEDIDO por numero no encontrado"));
 
-        pedidoService.buscarPorProductoNamed("Laptop HP").ifPresentOrElse(
+        pedidoService.buscarPorProductoNamedNative("Laptop HP").ifPresentOrElse(
             p -> System.out.println("PEDIDO por producto: " + p.getNumero() + " | " + p.getProducto()),
             () -> System.out.println("PEDIDO por producto no encontrado"));
 
-        facturaService.buscarPorNumeroFacturaNamed("FAC-001").ifPresentOrElse(
+        facturaService.buscarPorNumeroFacturaNamedNative("FAC-001").ifPresentOrElse(
             f -> System.out.println("FACTURA por numero: " + f.getNumeroFactura() + " | total $" + f.getTotal()),
             () -> System.out.println("FACTURA por numero no encontrada"));
 
-        facturaService.buscarPorPedidoNamed("PED-001").ifPresentOrElse(
+        facturaService.buscarPorPedidoNamedNative("PED-001").ifPresentOrElse(
             f -> System.out.println("FACTURA por pedido: " + f.getNumeroFactura() + " | pedido " + f.getPedidoId()),
             () -> System.out.println("FACTURA por pedido no encontrada"));
-        
-        pagoService.buscarPorPedidoNamed("PED-001").ifPresentOrElse(
+
+        pagoService.buscarPorPedidoNamedNative("PED-001").ifPresentOrElse(
             p -> System.out.println("PAGO por pedido: " + p.getMetodo() + " | monto $" + p.getMonto()),
             () -> System.out.println("PAGO por pedido no encontrado"));
 
-        pagoService.buscarPorMetodoNamed(Pago.Metodo.TARJETA).ifPresentOrElse(
+        pagoService.buscarPorMetodoNamedNative(Pago.Metodo.TARJETA).ifPresentOrElse(
             p -> System.out.println("PAGO por metodo: " + p.getMetodo() + " | pedido " + p.getPedidoId()),
             () -> System.out.println("PAGO por metodo no encontrado"));
 
-        envioService.buscarPorNumeroGuiaNamed("GUIA-001").ifPresentOrElse(
+        envioService.buscarPorNumeroGuiaNamedNative("GUIA-001").ifPresentOrElse(
             e -> System.out.println("ENVIO por guia: " + e.getNumeroGuia() + " | repartidor " + e.getRepartidorId()),
             () -> System.out.println("ENVIO por guia no encontrado"));
 
-        envioService.buscarPorRepartidorNamed("REP-001").ifPresentOrElse(
+        envioService.buscarPorRepartidorNamedNative("REP-001").ifPresentOrElse(
             e -> System.out.println("ENVIO por repartidor: " + e.getNumeroGuia() + " | repartidor " + e.getRepartidorId()),
             () -> System.out.println("ENVIO por repartidor no encontrado"));
 
